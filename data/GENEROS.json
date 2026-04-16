@@ -1,0 +1,17 @@
+[
+    {
+        "nombre": "Rock",
+        "descripcion": "M\u00fasica rock cl\u00e1sica y moderna",
+        "IDGENEROS": 1
+    },
+    {
+        "nombre": "Pop",
+        "descripcion": "M\u00fasica popular contempor\u00e1nea",
+        "IDGENEROS": 2
+    },
+    {
+        "nombre": "Gabriel Garcia Marquez",
+        "descripcion": "12",
+        "IDGENEROS": 3
+    }
+]

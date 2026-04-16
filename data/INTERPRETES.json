@@ -1,0 +1,37 @@
+[
+    {
+        "nombre": "Queen",
+        "anolanzamiento": "1970",
+        "anoretiro": "1991",
+        "tipointerprete": "Banda",
+        "IDINTERPRETES": 1
+    },
+    {
+        "nombre": "John Lennon",
+        "anolanzamiento": "1960",
+        "anoretiro": "1980",
+        "tipointerprete": "Solista",
+        "IDINTERPRETES": 2
+    },
+    {
+        "nombre": "The Beatles",
+        "anolanzamiento": "1960",
+        "anoretiro": "1970",
+        "tipointerprete": "Banda",
+        "IDINTERPRETES": 3
+    },
+    {
+        "nombre": "Gabriel Garcia Marquez",
+        "anolanzamiento": "2020",
+        "anoretiro": "2024",
+        "tipointerprete": "Solista",
+        "IDINTERPRETES": 4
+    },
+    {
+        "nombre": "oscar",
+        "anolanzamiento": "1900",
+        "anoretiro": "2025",
+        "tipointerprete": "Solista",
+        "IDINTERPRETES": 5
+    }
+]

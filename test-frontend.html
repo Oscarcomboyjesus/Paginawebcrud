@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Frontend CRUD</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Frontend CRUD</h1>
+    
+    <div class="test-section">
+        <h3>1. Test de Conexión API</h3>
+        <button onclick="testConnection()">Probar Conexión</button>
+        <div id="connection-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>2. Test Crear Registro</h3>
+        <button onclick="testCreate()">Crear Canción</button>
+        <div id="create-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>3. Test Obtener Datos</h3>
+        <button onclick="testGet()">Obtener Canciones</button>
+        <div id="get-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>4. Test Editar Registro</h3>
+        <button onclick="testUpdate()">Editar Canción</button>
+        <div id="update-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>5. Test Eliminar Registro</h3>
+        <button onclick="testDelete()">Eliminar Canción</button>
+        <div id="delete-result"></div>
+    </div>
+
+    <script>
+        let testId = null;
+        
+        async function testConnection() {
+            const result = document.getElementById('connection-result');
+            try {
+                const response = await fetch('api.php?table=canciones');
+                if (response.ok) {
+                    result.innerHTML = '<div class="success">✅ Conexión API exitosa</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Error de conexión: ' + response.status + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testCreate() {
+            const result = document.getElementById('create-result');
+            try {
+                const response = await fetch('api.php?table=canciones', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        titulo: 'Test Canción ' + Date.now(),
+                        duracion: '4:00',
+                        tiempo: '240',
+                        idioma: 'Español',
+                        instrumental: 'No'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    testId = data.id;
+                    result.innerHTML = '<div class="success">✅ Canción creada con ID: ' + data.id + '</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Error creando: ' + JSON.stringify(data) + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testGet() {
+            const result = document.getElementById('get-result');
+            try {
+                const response = await fetch('api.php?table=canciones');
+                const data = await response.json();
+                result.innerHTML = '<div class="success">✅ Datos obtenidos: ' + data.length + ' canciones</div><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testUpdate() {
+            const result = document.getElementById('update-result');
+            if (!testId) {
+                result.innerHTML = '<div class="error">❌ Primero crea un registro</div>';
+                return;
+            }
+            
+            try {
+                const response = await fetch('api.php?table=canciones', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: testId,
+                        titulo: 'Canción Editada ' + Date.now(),
+                        duracion: '5:00',
+                        tiempo: '300',
+                        idioma: 'Inglés',
+                        instrumental: 'Sí'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    result.innerHTML = '<div class="success">✅ Canción editada exitosamente</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Error editando: ' + JSON.stringify(data) + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testDelete() {
+            const result = document.getElementById('delete-result');
+            if (!testId) {
+                result.innerHTML = '<div class="error">❌ Primero crea un registro</div>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`api.php?table=canciones&id=${testId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    result.innerHTML = '<div class="success">✅ Canción eliminada exitosamente</div>';
+                    testId = null;
+                } else {
+                    result.innerHTML = '<div class="error">❌ Error eliminando: ' + JSON.stringify(data) + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

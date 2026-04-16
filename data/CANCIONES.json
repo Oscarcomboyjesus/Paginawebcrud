@@ -1,0 +1,42 @@
+[
+    {
+        "titulo": "Bohemian Rhapsody",
+        "duracion": "5:55",
+        "tiempo": "355",
+        "idioma": "Ingl\u00e9s",
+        "instrumental": "No",
+        "IDCANCIONES": 1
+    },
+    {
+        "titulo": "Imagine",
+        "duracion": "3:04",
+        "tiempo": "184",
+        "idioma": "Ingl\u00e9s",
+        "instrumental": "No",
+        "IDCANCIONES": 2
+    },
+    {
+        "titulo": "Hey Jude",
+        "duracion": "7:11",
+        "tiempo": "431",
+        "idioma": "Ingl\u00e9s",
+        "instrumental": "No",
+        "IDCANCIONES": 3
+    },
+    {
+        "titulo": "Green",
+        "duracion": "6",
+        "tiempo": "50",
+        "idioma": "espa\u00f1ol",
+        "instrumental": "S\u00ed",
+        "IDCANCIONES": 4
+    },
+    {
+        "titulo": "gggg",
+        "duracion": "ggg",
+        "tiempo": "rrr",
+        "idioma": "fff",
+        "instrumental": "No",
+        "IDCANCIONES": 5
+    }
+]
